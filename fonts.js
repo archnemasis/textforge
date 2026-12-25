@@ -8,8 +8,8 @@ window.TF_FONTS = [
     sample: 'SUPER\nMARCO',
     preset: {
       pal: ['#009cda','#fcd000','#e71e07','#42b132','#fcd000','#e71e07','#42b132','#fcd000','#009cda','#42b132'],
-      out: 30, outc: '#000000',
-      dep: 15, dang: 90, depc: '#000000',
+      out: 28, outc: '#000000',
+      dep: 16, dang: 90, depc: '#000000',
       lh: 83, sp: 0
     }
   },
@@ -19,7 +19,7 @@ window.TF_FONTS = [
     sample: 'RōBLOX',
     preset: {
       pal: ['#ffffff'],
-      out: 24, outc: '#e2231a',
+      out: 25, outc: '#e2231a',
       dep: 0, dang: 90, depc: '#000000',
       lh: 95, sp: -4
     }

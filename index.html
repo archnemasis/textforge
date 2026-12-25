@@ -182,7 +182,7 @@ const fam='"'+FONTS[curF].fam+'"',S=12+g('zoom')/100*128,ls=g('sp')/100,lhe=g('l
 const sw=FONTS[curF].swap,raw=$('txt').value,lines=(sw?[...raw].map(c=>{const i=sw.from.indexOf(c);return i<0?c:sw.to[i]}).join(''):raw).split(String.fromCharCode(10));
 const m=document.createElement('canvas').getContext('2d');m.font=S+'px '+fam;
 let w1=1;lines.forEach(l=>{w1=Math.max(w1,m.measureText(l).width+l.length*ls*S)});
-const lim=rot?3000:7000,qMax=preview?2:4,Q=Math.max(1,Math.min(qMax,Math.floor(lim/(w1+S*1.2)))),F=S*Q,pad=Math.ceil(F*(0.35+DEP+OUT));
+const lim=rot?3000:7000,qMax=preview?2:600/S,Q=Math.max(1,Math.min(qMax,lim/(w1+S*1.2))),F=S*Q,pad=Math.ceil(F*(0.35+DEP+OUT));
 let W=Math.ceil(w1*Q)+pad*2,H=Math.ceil((lines.length-1)*lhe*F+F*1.6)+pad*2;
 if(rot){const d=Math.ceil(Math.hypot(W,H));W=H=d}
 const big=document.createElement('canvas');big.width=W;big.height=H;const gc=big.getContext('2d');
@@ -197,6 +197,11 @@ if(row.length){const a=row[0],z=row[row.length-1],ma=gc.measureText(a.ch),mz=gc.
 const sx=ALIGN=='left'?pad-inkL:ALIGN=='right'?pad+avail-inkR:pad+(avail-iw)/2-inkL;row.forEach(t=>{t.x+=sx})}
 rows.push(row)});
 const oc=$('outc').value,dc=$('depc').value;
+// TextStudio trims sharp outline corners at the text's own box plus the outline.
+let bx0=1/0,by0=1/0,bx1=-1/0,by1=-1/0;
+rows.flat().forEach(t=>{const b=gc.measureText(t.ch);bx0=Math.min(bx0,t.x-b.actualBoundingBoxLeft);bx1=Math.max(bx1,t.x+b.actualBoundingBoxRight);by0=Math.min(by0,t.y-b.actualBoundingBoxAscent);by1=Math.max(by1,t.y+b.actualBoundingBoxDescent)});
+const ed=OUT*F/2+F/300,ex=dx*D,ey=dy*D;
+gc.save();gc.beginPath();gc.rect(bx0-ed+Math.min(0,ex),by0-ed+Math.min(0,ey),bx1-bx0+ed*2+Math.abs(ex),by1-by0+ed*2+Math.abs(ey));gc.clip();
 rows.forEach(row=>{
 // TextStudio-style layering: build the full 3D projection first.
 for(let j=0;j<row.length;j++){const t=row[j];
@@ -209,11 +214,12 @@ gc.fillStyle=oc;gc.strokeStyle=oc;if(OUT>0)gc.strokeText(t.ch,t.x,t.y);
 gc.fillStyle=t.col;gc.fillText(t.ch,t.x,t.y)
 }
 });
+gc.restore();
 if($('hole').checked)fillHoles(gc,W,H,$('holec').value);
 const px=gc.getImageData(0,0,W,H).data;let x0=W,x1=-1,y0=H,y1=-1;
 for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(px[(y*W+x)*4+3]>8){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
 if(x1<0){window.FULL=null;const cv=$('cv');cv.width=cv.height=1;return}
-const mg=Math.round(F*0.03),full=document.createElement('canvas');full.width=x1-x0+1+mg*2;full.height=y1-y0+1+mg*2;
+const mg=Math.round((x1-x0+1)*0.05),full=document.createElement('canvas');full.width=x1-x0+1+mg*2;full.height=y1-y0+1+mg*2;
 full.getContext('2d').drawImage(big,x0,y0,x1-x0+1,y1-y0+1,mg,mg,x1-x0+1,y1-y0+1);window.FULL=full;window.FQ=Q;fit()}
 function stageBg(){const s=$('stage');s.style.background=$('bgm').value=='color'?$('bgc').value:'';s.classList.toggle('checker',$('chk').checked&&$('bgm').value=='none')}
 ['bgm','bgc','chk'].forEach(i=>$(i).addEventListener('input',stageBg));
