@@ -10,7 +10,7 @@ window.TF_FONTS = [
       pal: ['#009cda','#fcd000','#e71e07','#42b132','#fcd000','#e71e07','#42b132','#fcd000','#009cda','#42b132'],
       out: 28, outc: '#000000',
       dep: 16, dang: 90, depc: '#000000',
-      lh: 83, sp: 0
+      lh: 82, sp: 0
     }
   },
   {
@@ -21,7 +21,7 @@ window.TF_FONTS = [
       pal: ['#ffffff'],
       out: 25, outc: '#e2231a',
       dep: 0, dang: 90, depc: '#000000',
-      lh: 95, sp: -4
+      lh: 100, sp: -4.5
     }
   },
   {
@@ -35,7 +35,7 @@ window.TF_FONTS = [
       pal: ['#ffffff'],
       out: 17, outc: '#ff0000',
       dep: 0, dang: 90, depc: '#000000',
-      lh: 90, sp: 1
+      lh: 81, sp: 0
     }
   }
 ];

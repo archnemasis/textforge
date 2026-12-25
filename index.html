@@ -188,7 +188,7 @@ if(rot){const d=Math.ceil(Math.hypot(W,H));W=H=d}
 const big=document.createElement('canvas');big.width=W;big.height=H;const gc=big.getContext('2d');
 const bw=Math.ceil(w1*Q)+pad*2,bh=Math.ceil((lines.length-1)*lhe*F+F*1.6)+pad*2;
 gc.translate(W/2,H/2);gc.rotate(rot);gc.translate(-bw/2,-bh/2);
-gc.font=F+'px '+fam;gc.textBaseline='alphabetic';gc.lineJoin='miter';gc.miterLimit=10;gc.fontKerning='normal';gc.lineWidth=OUT*F;
+gc.font=F+'px '+fam;gc.textBaseline='alphabetic';gc.lineJoin='miter';gc.miterLimit=4;gc.fontKerning='normal';gc.lineWidth=OUT*F;
 const step=preview?Math.max(1.25,F/300):Math.max(0.5,F/600),D=DEP*F,dx=Math.cos(ang),dy=Math.sin(ang);let ci=0;const rows=[];
 lines.forEach((ln,li)=>{const y=pad+F*0.85+li*lhe*F,row=[];
 for(let i=0;i<ln.length;i++){const ch=ln[i];if(ch===' '){if(useSp)ci++;continue}
