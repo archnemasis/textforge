@@ -126,7 +126,7 @@ FONT</textarea>
 <footer>Fonts belong to their creators and are for personal use. Not affiliated with TextStudio, Nintendo or Roblox.</footer>
 <script src="fonts.js"></script>
 <script>
-const FONTS=(window.TF_FONTS||[]).map((f,i)=>({name:f.name,fam:'F'+i,url:f.file,sample:f.sample,preset:f.preset||{}}));
+const FONTS=(window.TF_FONTS||[]).map((f,i)=>({name:f.name,fam:'F'+i,url:f.file,sample:f.sample,swap:f.swap,preset:f.preset||{}}));
 let PAL=['#009cda','#fcd000','#e71e07','#42b132','#fcd000','#e71e07','#42b132','#fcd000','#009cda','#42b132'];
 const $=id=>document.getElementById(id);let curF=0,ALIGN='center';
 const CTL={};
@@ -180,7 +180,7 @@ window.addEventListener('resize',fit);
 let ready=false;
 function draw(preview=false){if(!ready)return;
 const fam='"'+FONTS[curF].fam+'"',S=12+g('zoom')/100*128,ls=g('sp')/100,lhe=g('lh')/100,rot=g('rot')*Math.PI/180,OUT=g('out')/100*0.5,DEP=g('dep')/100,ang=g('dang')*Math.PI/180,useSp=$('spc').checked;
-const lines=$('txt').value.split(String.fromCharCode(10));
+const sw=FONTS[curF].swap,raw=$('txt').value,lines=(sw?[...raw].map(c=>{const i=sw.from.indexOf(c);return i<0?c:sw.to[i]}).join(''):raw).split(String.fromCharCode(10));
 const m=document.createElement('canvas').getContext('2d');m.font=S+'px '+fam;
 let w1=1;lines.forEach(l=>{w1=Math.max(w1,m.measureText(l).width+l.length*ls*S)});
 const lim=rot?3000:7000,qMax=preview?2:4,Q=Math.max(1,Math.min(qMax,Math.floor(lim/(w1+S*1.2)))),F=S*Q,pad=Math.ceil(F*(0.35+DEP+OUT));

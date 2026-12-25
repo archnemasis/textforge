@@ -25,15 +25,17 @@ window.TF_FONTS = [
     }
   },
   {
-    // Stand-in: the real 2006 lettering is the "Blorx Fill" font, which isn't in fonts/ yet.
+    // Blorx Fill has no lowercase for these letters, so "swap" draws its capitals instead.
+    // Lowercase o is the letter with the bar on top.
     name: 'Roblox 2006',
-    file: 'fonts/BobloxClassic.ttf',
-    sample: 'RōBLOX',
+    file: 'fonts/BlorxFill.ttf',
+    sample: 'RoBLOX',
+    swap: { from: 'cdfghjkmnpqstvwyzōŌ', to: 'CDFGHJKMNPQSTVWYZoo' },
     preset: {
       pal: ['#ffffff'],
-      out: 24, outc: '#ff0000',
+      out: 17, outc: '#ff0000',
       dep: 0, dang: 90, depc: '#000000',
-      lh: 90, sp: -3
+      lh: 90, sp: 1
     }
   }
 ];
