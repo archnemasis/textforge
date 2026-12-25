@@ -5,12 +5,12 @@ window.TF_FONTS = [
   {
     name: 'Super Mario 256',
     file: 'fonts/SuperMario256.ttf',
-    sample: 'GAME\nFONT',
+    sample: 'SUPER\nMARCO',
     preset: {
       pal: ['#009cda','#fcd000','#e71e07','#42b132','#fcd000','#e71e07','#42b132','#fcd000','#009cda','#42b132'],
       out: 30, outc: '#000000',
-      dep: 20, dang: 90, depc: '#000000',
-      lh: 82, sp: 0
+      dep: 15, dang: 90, depc: '#000000',
+      lh: 83, sp: 0
     }
   },
   {
