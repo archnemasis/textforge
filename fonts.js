@@ -16,26 +16,24 @@ window.TF_FONTS = [
   {
     name: 'Roblox 2015',
     file: 'fonts/BobloxClassic.ttf',
-    sample: 'ROBLOX\n2015',
+    sample: 'RōBLOX',
     preset: {
       pal: ['#ffffff'],
-      out: 26, outc: '#e2231a',
+      out: 24, outc: '#e2231a',
       dep: 0, dang: 90, depc: '#000000',
-      lh: 95, sp: 10
+      lh: 95, sp: -4
     }
   },
   {
+    // Stand-in: the real 2006 lettering is the "Blorx Fill" font, which isn't in fonts/ yet.
     name: 'Roblox 2006',
-    file: 'fonts/Roblox2006.ttf',
-    // This font draws each letter as a ring, so the inside is filled white instead of outlining.
-    // Lowercase o has no bar on top, so "ROBLoX" matches the logo.
-    sample: 'ROBLoX',
+    file: 'fonts/BobloxClassic.ttf',
+    sample: 'RōBLOX',
     preset: {
-      pal: ['#ff0000'],
-      hole: true, holec: '#ffffff',
-      out: 0, outc: '#ff0000',
+      pal: ['#ffffff'],
+      out: 24, outc: '#ff0000',
       dep: 0, dang: 90, depc: '#000000',
-      lh: 90, sp: 0
+      lh: 90, sp: -3
     }
   }
 ];
