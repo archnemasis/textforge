@@ -172,7 +172,7 @@ oc.putImageData(out,0,0);return o}
 function fit(){const F=window.FULL;if(!F)return;const cv=$('cv'),Q=window.FQ||4,w=F.width/Q,h=F.height/Q,a=$('stage').clientWidth-42,f=Math.min(1,a/w),d=window.devicePixelRatio||1;
 const tw=Math.max(1,Math.round(w*f*d)),th=Math.max(1,Math.round(h*f*d));
 cv.width=tw;cv.height=th;const c=cv.getContext('2d');c.clearRect(0,0,tw,th);
-c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(F,0,0,tw,th);
+c.drawImage(area(F,tw,th),0,0);
 cv.style.width=tw/d+'px';cv.style.height=th/d+'px';
 $('info').textContent='Saved picture size: '+F.width+' x '+F.height+' px'}
 window.addEventListener('resize',fit);
